@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#F4EFE6">
+<meta name="format-detection" content="telephone=no">
+<title>借假修真 · 十六雅器人格测试</title>
+
+<meta property="og:title" content="借假修真 · 十六雅器人格测试">
+<meta property="og:description" content="16 道题，4 分钟，找到属于你的那一器。">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;700&family=Ma+Shan+Zheng&family=ZCOOL+XiaoWei&family=Long+Cang&display=swap" rel="stylesheet">
+
+<style>
+  html, body, #root { margin: 0; padding: 0; height: 100%; }
+  body {
+    font-family: "Noto Serif SC", serif;
+    background: #0A0B0D;
+    color: #1A1F26;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    overscroll-behavior: none;
+  }
+  * { box-sizing: border-box; }
+  button { font-family: inherit; -webkit-tap-highlight-color: transparent; }
+  ::-webkit-scrollbar { width: 0; height: 0; }
+
+  /* App shell — 移动端铺满，桌面端居中显示成 9:16 手机画框 */
+  .app-shell {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    align-items: stretch;
+    justify-content: center;
+    background: radial-gradient(circle at 50% 0%, #1A1F26 0%, #0A0B0D 60%);
+  }
+  .app-screen {
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #F4EFE6;
+    position: relative;
+    overflow: hidden;
+  }
+  @media (min-width: 480px) {
+    .app-shell { padding: 24px 12px; }
+    .app-screen {
+      width: 390px;
+      height: 844px;
+      min-height: 844px;
+      max-height: calc(100vh - 48px);
+      border-radius: 8px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.5), 0 0 0 1px rgba(244,239,230,0.08);
+    }
+  }
+
+  /* 动画 */
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+  @keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+  @keyframes inkIn {
+    0% { opacity: 0; filter: blur(8px); transform: translateY(4px); }
+    100% { opacity: 1; filter: blur(0); transform: translateY(0); }
+  }
+  @keyframes dot {
+    0% { transform: translateY(-50%) scale(0); }
+    100% { transform: translateY(-50%) scale(1); }
+  }
+  @keyframes dotPulse {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(0.92); opacity: 0.85; }
+    50% { transform: scale(1.08); opacity: 1; }
+  }
+  @keyframes dotDrift {
+    0% { opacity: 0; transform: translateY(0); }
+    20% { opacity: 0.4; }
+    100% { opacity: 0; transform: translateY(-30px); }
+  }
+</style>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.production.min.js" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" src="data.jsx"></script>
+<script type="text/babel" src="vessels.jsx"></script>
+<script type="text/babel" src="screens-opening.jsx"></script>
+<script type="text/babel" src="screens-quiz.jsx"></script>
+<script type="text/babel" src="screens-result.jsx"></script>
+<script type="text/babel" src="share-sheet.jsx"></script>
+<script type="text/babel" src="app.jsx"></script>
+</body>
+</html>
